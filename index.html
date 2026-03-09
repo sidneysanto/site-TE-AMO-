@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Para Você ❤️</title>
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+  position: relative;
+  background: #ff7eb3; /* rosa suave */
+}
+
+.container {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 40px;
+  border-radius: 20px;
+  max-width: 600px;
+  z-index: 1;
+  position: relative;
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  background: white;
+  color: #ff4d6d;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+#mensagem {
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.8;
+  display: none;
+  white-space: pre-line;
+}
+
+#teamo {
+  display: none;
+  margin-top: 30px;
+  font-size: 64px;
+  font-weight: bold;
+  color: #ff1a75;
+  text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+  user-select: none;
+}
+
+.heart {
+  position: absolute;
+  pointer-events: none;
+}
+
+.fall {
+  position: absolute;
+  top: -10px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>❤️ Para Você ❤️</h1>
+
+<p>
+Fiz esse pequeno site só para mostrar um pouco
+do que sinto por você.
+</p>
+
+<button onclick="clicar()">💌 Clica aqui meu bem?</button>
+
+<p id="mensagem">
+Desde que você entrou na minha vida, tudo ganhou um novo significado.  
+Cada instante ao seu lado é uma descoberta, um motivo para sorrir e sonhar.  
+
+Eu amo o seu sorriso, que ilumina meus dias mesmo nos momentos difíceis.  
+A maneira como você é gentil, forte e única me inspira a ser uma pessoa melhor.  
+
+Estar perto de você é sentir paz, alegria e aquele quentinho no coração que palavras não conseguem descrever.  
+
+Quero que você saiba que te admiro profundamente, que meus pensamentos quase sempre estão com você,  
+e que minha vontade é construir momentos lindos ao seu lado, sempre.  
+
+Você é especial, incrível e a razão de tanta felicidade na minha vida. Eu gosto de você de um jeito que não cabe no peito,  
+e vou continuar mostrando isso, com gestos, palavras e todo o carinho que tenho guardado aqui. ❤️
+</p>
+
+<p id="teamo">TE AMO</p>
+</div>
+
+<script>
+function criarCoracao() {
+  const heart = document.createElement("div");
+  heart.classList.add("fall");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => { heart.remove(); }, 6000);
+}
+setInterval(criarCoracao, 300);
+function clicar() {
+  document.getElementById("mensagem").style.display = "block";
+  document.getElementById("teamo").style.display = "block";
+
+  for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    const x = window.innerWidth / 2;
+    const y = window.innerHeight / 2;
+    heart.style.left = x + "px";
+    heart.style.top = y + "px";
+    heart.style.fontSize = "24px";
+    document.body.appendChild(heart);
+    const angle = Math.random() * 360;
+    const distance = Math.random() * 200;
+    const xMove = Math.cos(angle) * distance;
+    const yMove = Math.sin(angle) * distance;
+    heart.animate([
+      { transform: "translate(0,0)", opacity: 1 },
+      { transform: `translate(${xMove}px,${yMove}px)`, opacity: 0 }
+    ], { duration: 1000 });
+    setTimeout(() => { heart.remove(); }, 1000);
+  }
+}
+</script>
+
+</body>
+</html>
